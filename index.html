@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifica utente - Ebatex Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F0F4F8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      max-width: 480px;
+      width: 100%;
+      padding: 32px;
+    }
+
+    .step-indicator {
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .card h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .form-group label svg {
+      width: 18px;
+      height: 18px;
+      color: #6b7280;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: #9ca3af;
+    }
+
+    .form-group input:hover {
+      border-color: #d1d5db;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #ff9800;
+      box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.15);
+    }
+
+    .btn-verifica {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #ffffff;
+      background: #ff9800;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(255, 152, 0, 0.35);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-verifica:hover {
+      background: #f57c00;
+    }
+
+    .btn-verifica:active {
+      transform: scale(0.98);
+    }
+
+    .btn-verifica svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .error-message {
+      font-size: 13px;
+      color: #dc2626;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-group.has-error input {
+      border-color: #dc2626;
+    }
+
+    .form-group.has-error .error-message {
+      display: block;
+    }
+
+    .form-error {
+      font-size: 13px;
+      color: #dc2626;
+      margin-bottom: 12px;
+      min-height: 18px;
+    }
+
+    .result-area {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .result-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .result-link {
+      display: block;
+      font-size: 14px;
+      color: #ff9800;
+      word-break: break-all;
+      margin-bottom: 12px;
+      text-decoration: none;
+    }
+
+    .result-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-copia {
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      color: #111827;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copia:hover {
+      background: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="step-indicator">Collegamento al profilo di CardTrader</p>
+    <h1>Inserisci i dati</h1>
+    <p class="subtitle">Inserisci il nome utente e il nome utente CardTrader per ottenere il link al profilo.</p>
+
+    <form id="form-verifica" novalidate>
+      <div class="form-group" id="group-username">
+        <label for="username">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          Nome utente
+        </label>
+        <input type="text" id="username" name="username" placeholder="Inserisci il tuo nome utente" autocomplete="username">
+        <span class="error-message" id="error-username">Inserisci il nome utente.</span>
+      </div>
+
+      <div class="form-group" id="group-cardtrader">
+        <label for="cardtrader">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          Nome utente CardTrader
+        </label>
+        <input type="text" id="cardtrader" name="cardtrader" placeholder="Inserisci il nome utente CardTrader" autocomplete="off">
+        <span class="error-message" id="error-cardtrader">Inserisci il nome utente CardTrader.</span>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+
+      <button type="submit" class="btn-verifica" id="btn-verifica">
+        Genera link
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg>
+      </button>
+
+      <div class="result-area" id="result-area" hidden>
+        <p class="result-label">Link profilo CardTrader:</p>
+        <a class="result-link" id="result-link" href="" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" class="btn-copia" id="btn-copia">Copia link</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const BASE_URL = 'https://www.cardtrader.com/users/';
+    var usersData = null;
+
+    const form = document.getElementById('form-verifica');
+    const usernameInput = document.getElementById('username');
+    const cardtraderInput = document.getElementById('cardtrader');
+    const groupUsername = document.getElementById('group-username');
+    const groupCardtrader = document.getElementById('group-cardtrader');
+    const formError = document.getElementById('form-error');
+    const resultArea = document.getElementById('result-area');
+    const resultLink = document.getElementById('result-link');
+    const btnCopia = document.getElementById('btn-copia');
+
+    fetch('users_CardTrader.json')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        usersData = Array.isArray(data) ? data : [];
+      })
+      .catch(function () {
+        usersData = [];
+      });
+
+    function clearErrors() {
+      groupUsername.classList.remove('has-error');
+      groupCardtrader.classList.remove('has-error');
+      formError.textContent = '';
+    }
+
+    function showError(group, show) {
+      if (show) {
+        group.classList.add('has-error');
+      } else {
+        group.classList.remove('has-error');
+      }
+    }
+
+    function showFormError(message) {
+      formError.textContent = message;
+    }
+
+    function showResult(link) {
+      resultArea.hidden = false;
+      resultLink.href = link;
+      resultLink.textContent = link;
+    }
+
+    function hideResult() {
+      resultArea.hidden = true;
+    }
+
+    function findUserId(users, username) {
+      var search = username.trim().toLowerCase();
+      for (var i = 0; i < users.length; i++) {
+        var user = users[i];
+        if (!user || typeof user !== 'object') continue;
+        for (var key of ['n', 'id']) {
+          var val = user[key];
+          if (val != null && String(val).toLowerCase() === search) {
+            var id = user.id;
+            if (id != null) return String(id);
+          }
+        }
+      }
+      return null;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors();
+      hideResult();
+
+      var cardtrader = cardtraderInput.value.trim();
+
+      if (!cardtrader) {
+        showError(groupCardtrader, true);
+        return;
+      }
+
+      if (!usersData || usersData.length === 0) {
+        showFormError('Dati utenti non ancora caricati. Riprova tra poco.');
+        return;
+      }
+
+      var userId = findUserId(usersData, cardtrader);
+      if (!userId) {
+        showFormError('Utente CardTrader non trovato: "' + cardtrader + '".');
+        return;
+      }
+      var link = BASE_URL + userId;
+      showResult(link);
+    });
+
+    btnCopia.addEventListener('click', function () {
+      var link = resultLink.href;
+      if (!link) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () {
+          btnCopia.textContent = 'Copiato!';
+          setTimeout(function () { btnCopia.textContent = 'Copia link'; }, 2000);
+        }).catch(function () {
+          fallbackCopy(link);
+        });
+      } else {
+        fallbackCopy(link);
+      }
+    });
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        btnCopia.textContent = 'Copiato!';
+        setTimeout(function () { btnCopia.textContent = 'Copia link'; }, 2000);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    usernameInput.addEventListener('input', function () {
+      showError(groupUsername, false);
+    });
+    cardtraderInput.addEventListener('input', function () {
+      showError(groupCardtrader, false);
+    });
+  </script>
+</body>
+</html>
